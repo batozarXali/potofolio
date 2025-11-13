@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Kehidupan - Azmi Basar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #eaeaea;
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            gap: 30px;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-section:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #58a6ff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-info h1 {
+            color: #ffffff;
+            font-size: 2.4rem;
+        }
+
+        .profile-info h2 {
+            color: #58a6ff;
+            font-size: 1.3rem;
+            margin: 5px 0 15px;
+        }
+
+        .profile-info p {
+            color: #dcdcdc;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00c6ff;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #203a43, #2c5364);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 50px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            background: #58a6ff;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2.5px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #ccc;
+        }
+
+        /* Kontak Section */
+        .contact-section {
+            margin-top: 70px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .contact-section h2 {
+            font-size: 1.8rem;
+            color: #58a6ff;
+            margin-bottom: 10px;
+        }
+
+        .contact-section p {
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px 25px;
+            border-radius: 15px;
+            min-width: 250px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: #58a6ff;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .contact-card a {
+            color: #00c6ff;
+            text-decoration: none;
+        }
+
+        .contact-card:hover a {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 60px;
+            color: #ccc;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::after { left: 30px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .profile-section { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-section">
+            <img src="c:\Users\HYPE\Pictures\WhatsApp Image 2025-05-10 at 10.22.54_0683c707.jpg" alt="Foto Profil" class="profile-image">
+            <div class="profile-info">
+                <h1>Azmi Basar</h1>
+                <h2>Mahasiswa Sistem Informasi</h2>
+                <p>Mahasiswa yang sedang mencari jati diri di dunia teknologi dan inovasi digital. Saya percaya bahwa setiap langkah pendidikan membentuk fondasi masa depan yang gemilang.</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">21</div>
+                        <div class="stat-label">Usia</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">UNAYA</div>
+                        <div class="stat-label">Kampus</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3.75</div>
+                        <div class="stat-label">IPK</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <h1>Perjalanan Pendidikan</h1>
+            <p>Dari masa kecil hingga menjadi mahasiswa yang berkomitmen untuk kemajuan teknologi dan inovasi digital</p>
+        </header>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2009 - 2016</div>
+                    <h3>Sekolah Dasar (SD Negeri 02 Simpang Kiri, Kota Subulussalam)</h3>
+                    <p>Awal perjalanan pendidikan formal. Belajar dasar membaca, menulis, berhitung, dan mulai aktif dalam kegiatan sekolah seperti olimpiade sains.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2016 - 2019</div>
+                    <h3>Sekolah Menengah Pertama (SMP Swasta Raudhatul Jannah)</h3>
+                    <p>Belajar mandiri di pondok pesantren dan mengembangkan diri menjadi pribadi yang lebih baik.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2019 - 2022</div>
+                    <h3>Sekolah Menengah Atas (SMA Swasta Raudhatul Jannah)</h3>
+                    <p>Mulai mampu mengembangkan diri, belajar tanggung jawab, dan mengambil keputusan dengan bijak.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2023 - Sekarang</div>
+                    <h3>Perguruan Tinggi (Universitas Abulyatama)</h3>
+                    <p>Mendalami ilmu sistem informasi, aktif di perkuliahan, dan terus belajar secara mandiri di bidang teknologi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontak -->
+        <section class="contact-section">
+            <h2>Kontak Saya</h2>
+            <p>Jangan ragu untuk menghubungi saya melalui media di bawah ini.</p>
+
+            <div class="contact-container">
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:azmibasar@gmail.com">azmibasar0@gmail.com</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📱 Nomor HP</h3>
+                    <p><a href="tel:+6281234567890">+62 812-6084-6619</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🌐 Media Sosial</h3>
+                    <p>
+                        <a href="https://instagram.com/azmibasar_" target="_blank">Instagram</a> 
+                        
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Azmi Basar | Portofolio Pendidikan</p>
+        </footer>
+    </div>
+</body>
+</html>
